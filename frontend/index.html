@@ -64,6 +64,10 @@
       <span class="nav-icon">📋</span>
       <span class="nav-label">Progress Summary</span>
     </button>
+    <button class="nav-item" data-tab="tabAuditData" id="nav-audit-data" title="Audit Data Sheet: Full Month-wise Feeder Accounting &amp; Download" type="button">
+      <span class="nav-icon">📑</span>
+      <span class="nav-label">Audit Data</span>
+    </button>
     <button class="nav-item" data-tab="tabDrilldown" id="nav-drilldown" title="Feeder Drilldown Explorer: Full 26,615 Feeder Accounting" type="button">
       <span class="nav-icon">🔍</span>
       <span class="nav-label">Feeder Drilldown</span>
@@ -588,7 +592,56 @@
 </section>
 </div>
 
-<!-- ── SECTION 5: FEEDER DRILLDOWN EXPLORER ── -->
+<!-- ── SECTION 5: AUDIT DATA (MONTH-WISE MASTER SHEET) ── -->
+<div class="dashboard-tab-content" id="tabAuditData" role="tabpanel" aria-labelledby="nav-audit-data">
+<section class="panel" style="padding: 14px 18px;">
+<div class="ph" style="flex-wrap: wrap; gap: 12px; margin-bottom: 12px;">
+<div>
+<h2 style="display:flex; align-items:center; gap:8px; flex-wrap:wrap;">
+<span>📑 Audit Data Sheet (Month-wise Feeder Accounting)</span>
+<span class="pill p-good" id="auditDataCountPill" style="font-size:11px;">26,615 Feeders</span>
+</h2>
+<p class="hint" id="auditDataHint">Matches the official AUDIT DATA sheet structure (Apr–Oct 2026) · Follows active top filters &amp; PTW/Govt/Subsidy toggles</p>
+</div>
+<div style="display:flex; gap:8px; align-items:center; flex-wrap:wrap;">
+<input id="auditDataSearch" type="search" placeholder="Filter Feeder, Substation, Division, KEY..." style="padding:5px 10px;font-size:12px;border:1px solid var(--line-2);background:var(--surface-2);color:var(--ink);border-radius:6px;min-width:220px;"/>
+<select id="auditDataViewGroup" title="Select column group to inspect on screen" style="padding:5px 10px;font-size:12px;border:1px solid var(--line-2);background:var(--surface-2);color:var(--ink);border-radius:6px;">
+<option value="summary" selected>View: Progressive Summary (Cols 12–30)</option>
+<option value="ie">View: Monthly Input Energy (MWh)</option>
+<option value="se">View: Monthly Sold Energy (MWh)</option>
+<option value="billable">View: Monthly Billable Consumers</option>
+<option value="load">View: Monthly Load (kW)</option>
+<option value="ca">View: Monthly Assessment ex-Subs (₹ Lakh)</option>
+<option value="real">View: Monthly Realisation inc Govt CA (₹ Lakh)</option>
+<option value="ptw">View: Monthly PTW Split (Billable, SE, CA, Paid, Subs)</option>
+<option value="govt">View: Monthly Govt Split (Billable, SE, CA, Paid)</option>
+<option value="others">View: Monthly Others Split (Billable, SE, CA, Paid, Subs)</option>
+<option value="all">View: All Month-wise Columns (177 Cols)</option>
+</select>
+<select id="auditDataPageSize" title="Rows per page" style="padding:5px 8px;font-size:12px;border:1px solid var(--line-2);background:var(--surface-2);color:var(--ink);border-radius:6px;">
+<option value="50">50 rows</option>
+<option value="100" selected>100 rows</option>
+<option value="250">250 rows</option>
+<option value="500">500 rows</option>
+</select>
+<button class="btn" id="btnAuditDataCsv" type="button" style="padding:5px 12px;font-size:12px;background:var(--surface-2);color:var(--ink-2);border:1px solid var(--line-2);border-radius:6px;cursor:pointer;font-weight:600;" title="Download complete month-wise AUDIT DATA sheet as CSV (instant)">⬇ Export CSV</button>
+<button class="btn" id="btnAuditDataXlsx" type="button" style="padding:5px 12px;font-size:12px;background:#1d7a3e;color:#fff;border:none;border-radius:6px;cursor:pointer;font-weight:600;display:inline-flex;align-items:center;gap:4px;" title="Download AUDIT DATA Excel workbook (.xlsx) with all month-wise columns">📊 Download AUDIT DATA (.xlsx)</button>
+</div>
+</div>
+<div id="auditDataSummaryStrip" style="display:flex;gap:14px;flex-wrap:wrap;padding:8px 12px;margin-bottom:10px;border-radius:8px;background:var(--surface-2);border:1px solid var(--line);font-size:12px;color:var(--ink-2);"></div>
+<div class="tw" style="max-height: 580px; overflow: auto; border: 1px solid var(--line); border-radius: 8px;">
+<table id="tblAuditData">
+<thead id="auditDataHead"></thead>
+<tbody id="auditDataBody">
+<tr><td colspan="12" style="text-align:center;padding:24px;color:var(--ink-3)">Open Audit Data tab to load feeder rows...</td></tr>
+</tbody>
+</table>
+</div>
+<div id="auditDataPager" style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;margin-top:10px;font-size:12px;color:var(--ink-2);"></div>
+</section>
+</div>
+
+<!-- ── SECTION 6: FEEDER DRILLDOWN EXPLORER ── -->
 <div class="dashboard-tab-content" id="tabDrilldown" role="tabpanel" aria-labelledby="nav-drilldown">
 <section class="panel" style="padding: 14px 18px;">
 <div class="ph" style="margin-bottom: 12px;">
@@ -686,5 +739,5 @@
 </div>
 </div>
 </div>
-<script src="https://cdn.jsdelivr.net/npm/chart.js"></script><script src="data/feeders.js?v=20261201_115500"></script><script src="data/xlsx.full.min.js"></script><script src="dashboard_app.js?v=20261201_115500"></script></body>
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script><script src="data/feeders.js?v=20261201_121000"></script><script src="data/xlsx.full.min.js"></script><script src="dashboard_app.js?v=20261201_121000"></script></body>
 </html>

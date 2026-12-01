@@ -2,7 +2,7 @@ const fs = require('fs');
 const path = require('path');
 
 const REPO_DIR = path.resolve(__dirname, '..');
-const TIMESTAMP = '20261201_115500';
+const TIMESTAMP = '20261201_121000';
 
 const files = [
   'index.html',

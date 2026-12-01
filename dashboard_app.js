@@ -2333,6 +2333,10 @@ function onFilterChanged() {
   renderWorstFeeders(computedResult.worst10, computedResult.atcSlabs['Above 70%']);
   renderTop150Table(computedResult.top150);
   renderProgressiveSummaryTable(computedResult.progressiveSummary);
+  if (typeof window.renderAuditDataTab === 'function') {
+    const adTab = document.getElementById('tabAuditData');
+    if (adTab && adTab.classList.contains('active')) window.renderAuditDataTab(true);
+  }
 }
 window.onFilterChanged = onFilterChanged;
 
@@ -3356,6 +3360,7 @@ function initSidebarTabs() {
         'tabCategory': '#category',
         'tabCritical': '#critical',
         'tabProgress': '#progress',
+        'tabAuditData': '#audit-data',
         'tabDrilldown': '#drilldown'
       };
       if (hashMap[tabId]) {
@@ -3374,6 +3379,8 @@ function initSidebarTabs() {
         if (computedResult) {
           renderFeederTypeBreakdown(computedResult.feederTypeBreakdown);
         }
+      } else if (tabId === 'tabAuditData') {
+        if (typeof window.renderAuditDataTab === 'function') window.renderAuditDataTab(false);
       } else if (tabId === 'tabDrilldown') {
         initDrilldownIframe();
       }
@@ -3414,6 +3421,7 @@ function initSidebarTabs() {
     '#category': 'tabCategory',
     '#critical': 'tabCritical',
     '#progress': 'tabProgress',
+    '#audit-data': 'tabAuditData',
     '#drilldown': 'tabDrilldown'
   };
 
@@ -3573,5 +3581,323 @@ window.__offlineCsv = function(filename, head, body) {
     if (typeof computedResult !== 'undefined' && computedResult) window.renderCategoryTable();
   }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', () => setTimeout(wire, 0)); else setTimeout(wire, 0);
+})();
+
+// ── Section 5: Month-wise AUDIT DATA Sheet Table & Full Workbook Export ──
+(function () {
+  const $ = id => document.getElementById(id);
+  const esc = s => String(s ?? '').replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+  const rd = (n, d = 2) => { const f = Math.pow(10, d); return Math.round((Number(n) || 0) * f) / f; };
+  const pctStr = v => (typeof v === 'number' && isFinite(v)) ? v.toFixed(2) + '%' : String(v ?? '');
+  const numStr = (v, d = 2) => {
+    if (typeof v !== 'number' || !isFinite(v)) return esc(v ?? '');
+    return v.toLocaleString('en-IN', { minimumFractionDigits: d, maximumFractionDigits: d });
+  };
+
+  let curPage = 1;
+  let searchTimer = null;
+
+  const AUDIT_MONTHLY_BLOCKS = [
+    { group: 'ie',       h: m => `I.E._${m}'26`,                                    d: 2, get: (r, m) => r[8][m] || 0 },
+    { group: 'billable', h: m => `Billable _${m}'26`,                               d: 0, get: (r, m) => consFor(r, m) },
+    { group: 'load',     h: m => `Load (in KW) _${m}'26`,                           d: 0, get: (r, m) => r[24][m] || 0 },
+    { group: 'se',       h: m => `Total S.E. _${m}'26`,                             d: 5, get: (r, m) => r[9][m] || 0 },
+    { group: 'ca',       h: m => `Total CA_ex_Subs (in Lakh) _${m}'26`,             d: 5, get: (r, m) => r[10][m] || 0 },
+    { group: 'real',     h: m => `Total Realization_ inc_Govt._CA (in Lakh) _${m}'26`, d: 5, get: (r, m) => r[11][m] || 0 },
+    { group: 'ptw',      h: m => `PTW _Billable _${m}'26`,                          d: 0, get: (r, m) => (r[25] && r[25][m]) || 0 },
+    { group: 'ptw',      h: m => `PTW_S.E. _${m}'26`,                               d: 5, get: (r, m) => (r[27] && r[27][m]) || 0 },
+    { group: 'ptw',      h: m => `PTW_CA_Ex_Subs _${m}'26`,                         d: 5, get: (r, m) => (r[14] && r[14][m]) || 0 },
+    { group: 'ptw',      h: m => `PTW_SUBS _in Lakh _${m}'26`,                      d: 5, get: (r, m) => (r[15] && r[15][m]) || 0 },
+    { group: 'ptw',      h: m => `PTW_ Tariff_Subs _in Lakh _${m}'26`,              d: 5, get: (r, m) => (r[22] && r[22][m]) || 0 },
+    { group: 'ptw',      h: m => `PTW_ Paid_Amt _in Lakh _${m}'26`,                 d: 5, get: (r, m) => (r[19] && r[19][m]) || 0 },
+    { group: 'govt',     h: m => `Govt. _Billable _${m}'26`,                        d: 0, get: (r, m) => (r[26] && r[26][m]) || 0 },
+    { group: 'govt',     h: m => `Govt._S.E. _${m}'26`,                             d: 5, get: (r, m) => (r[28] && r[28][m]) || 0 },
+    { group: 'govt',     h: m => `Govt._CA_Ex_Subs _${m}'26`,                       d: 5, get: (r, m) => (r[20] && r[20][m]) || 0 },
+    { group: 'govt',     h: m => `Govt._ Paid_Amt _in Lakh _${m}'26`,               d: 5, get: (r, m) => (r[21] && r[21][m]) || 0 },
+    { group: 'others',   h: m => `Others _Billable _${m}'26`,                       d: 0, get: (r, m) => consFor(r, m) - ((r[25] && r[25][m]) || 0) - ((r[26] && r[26][m]) || 0) },
+    { group: 'others',   h: m => `Others _S.E. _${m}'26`,                           d: 5, get: (r, m) => (r[9][m] || 0) - ((r[27] && r[27][m]) || 0) - ((r[28] && r[28][m]) || 0) },
+    { group: 'others',   h: m => `Others_CA_Ex_Subs _${m}'26`,                     d: 5, get: (r, m) => (r[10][m] || 0) - ((r[14] && r[14][m]) || 0) - ((r[20] && r[20][m]) || 0) },
+    { group: 'others',   h: m => `Others_ Tariff+Powerloom_Subs _in Lakh _${m}'26`, d: 5, get: (r, m) => (r[23] && r[23][m]) || 0 },
+    { group: 'others',   h: m => `Others_ Paid_Amt _in Lakh _${m}'26`,             d: 5, get: (r, m) => (r[11][m] || 0) - ((r[19] && r[19][m]) || 0) - ((r[20] && r[20][m]) || 0) }
+  ];
+
+  function periodLabel() {
+    if (state.monthFrom === state.monthTo) return `${state.monthFrom}'26`;
+    return state.monthFrom === 'Apr' ? `${state.monthTo}'26` : `${state.monthFrom}-${state.monthTo}'26`;
+  }
+
+  function periodBounds() {
+    const m0 = MON_INDEX[state.monthFrom] ?? 0;
+    const m1 = MON_INDEX[state.monthTo] ?? (MON_LABELS.length - 1);
+    return m0 <= m1 ? [m0, m1] : [m1, m0];
+  }
+
+  function feederKey(discom, div, ss, fdr) {
+    return discom === 'KESCO' ? (div + fdr) : (div + ss + fdr);
+  }
+
+  function computeProgressiveMetrics(f, m0, m1) {
+    const r = R[f.ri];
+    const ie = f.fIE, se = f.fSE, ca = f.fAss, real = f.fReal;
+    const cons = consFor(r, m1);
+    let subTot = 0;
+    for (let m = m0; m <= m1; m++) {
+      subTot += ((r[15] && r[15][m]) || 0) + ((r[22] && r[22][m]) || 0) + ((r[23] && r[23][m]) || 0);
+    }
+    const status = ie === 0 ? 'I.E. is 0 or not filled' : (cons === 0 ? 'No Consumers Tagged' : null);
+    const be = status ? status : (se / ie * 100);
+    const ce = status ? status : (ca === 0 ? 100 : (real / ca * 100));
+    const ll = status ? status : (100 - be);
+    const atc = status ? status : (100 - (be * ce / 100));
+    const abr = cons === 0 ? 'No Consumers Tagged' : (se === 0 ? 'Sold Energy is 0' : (ca * 100 / se));
+    const thru = cons === 0 ? 'No Consumers Tagged' : (ie === 0 ? 'Input Energy is 0' : (real * 100 / ie));
+
+    const subAdd = state.includeSubsidy ? 0 : subTot;
+    const caSub = ca + subAdd;
+    const realSub = real + subAdd;
+    const ceSub = status ? status : (caSub === 0 ? 100 : (realSub / caSub * 100));
+    const atcSub = status ? status : (100 - (be * ceSub / 100));
+    const atcSlabSub = classifySlab(typeof atcSub === 'number' ? atcSub : null, ie, cons, r[13], true);
+    const abrSub = cons === 0 ? 'No Consumers Tagged' : (se === 0 ? 'Sold Energy is 0' : (caSub * 100 / se));
+    const thruSub = cons === 0 ? 'No Consumers Tagged' : (ie === 0 ? 'Input Energy is 0' : (realSub * 100 / ie));
+
+    return {
+      ie, se, ca, real, be, ce, ll, atc,
+      lineSlab: f.lineSlab, atcSlab: f.atcSlab, abr, thru,
+      caSub, realSub, ceSub, atcSub, atcSlabSub, abrSub, thruSub
+    };
+  }
+
+  function buildColumnSchema(viewGroup, pTag) {
+    const cols = [
+      { key: 'discom',   label: 'Discom',                type: 'txt', get: (f, r) => N.Discom[r[0]] },
+      { key: 'count',    label: 'count',                 type: 'int', get: () => 1 },
+      { key: 'zone',     label: 'Zone',                  type: 'txt', get: (f, r) => N.Zone[r[1]] },
+      { key: 'circle',   label: 'Circle',                type: 'txt', get: (f, r) => N.Circle[r[2]] },
+      { key: 'division', label: 'Division',              type: 'txt', get: (f, r) => N.Division[r[3]] },
+      { key: 'ss',       label: 'Substation',            type: 'txt', get: (f, r) => N.SS[r[4]] },
+      { key: 'feeder',   label: 'Outgoing Feeder',       type: 'txt', get: (f, r) => r[5] },
+      { key: 'key',      label: 'KEY',                   type: 'txt', get: (f, r) => feederKey(N.Discom[r[0]], N.Division[r[3]], N.SS[r[4]], r[5]) },
+      { key: 'added',    label: 'Feeder Added in month', type: 'txt', get: (f, r) => typeof r[17] === 'number' ? `${MON_LABELS[r[17]]}-26` : '' },
+      { key: 'area',     label: 'Project Area',          type: 'txt', get: (f, r) => N.Area[r[6]] },
+      { key: 'nature',   label: 'Feeder Nature',         type: 'txt', get: (f, r) => N.Nature[r[7]] }
+    ];
+
+    if (viewGroup === 'summary' || viewGroup === 'all') {
+      cols.push(
+        { label: `Input Energy _upto_${pTag} (in MWh)`,              type: 'num', d: 2, get: (f, r, p) => p.ie },
+        { label: `Sold Energy _upto_${pTag} (in MWh)`,               type: 'num', d: 5, get: (f, r, p) => p.se },
+        { label: `Assessment _upto_${pTag} (in Lakh)`,               type: 'num', d: 5, get: (f, r, p) => p.ca },
+        { label: `Realization_ inc_Govt._CA _upto_${pTag} (in Lakh)`,type: 'num', d: 5, get: (f, r, p) => p.real },
+        { label: `Billing Efficiency _upto_${pTag}`,                 type: 'pct',       get: (f, r, p) => p.be },
+        { label: `Collection Eff. _upto_${pTag}`,                    type: 'pct',       get: (f, r, p) => p.ce },
+        { label: `Line Loss _upto_${pTag}`,                          type: 'pct',       get: (f, r, p) => p.ll },
+        { label: `AT&C Loss _upto_${pTag}`,                          type: 'pct',       get: (f, r, p) => p.atc },
+        { label: `Line Loss slab _upto_${pTag}`,                     type: 'txt',       get: (f, r, p) => p.lineSlab },
+        { label: `AT&C Loss slab _upto_${pTag}`,                     type: 'txt',       get: (f, r, p) => p.atcSlab },
+        { label: `ABR _ upto_${pTag}`,                               type: 'num', d: 2, get: (f, r, p) => p.abr },
+        { label: `Thru Rate _upto_${pTag}`,                          type: 'num', d: 2, get: (f, r, p) => p.thru },
+        { label: `Assessment_ inc_Subs_ upto_${pTag} (in Lakh)`,     type: 'num', d: 5, get: (f, r, p) => p.caSub },
+        { label: `Realization_ inc_Subs_ upto_${pTag} (in Lakh)`,    type: 'num', d: 5, get: (f, r, p) => p.realSub },
+        { label: `Collection Eff. _inc_Subs _upto_${pTag}`,          type: 'pct',       get: (f, r, p) => p.ceSub },
+        { label: `AT&C Loss_inc_Subs _upto_${pTag}`,                 type: 'pct',       get: (f, r, p) => p.atcSub },
+        { label: `AT&C Loss slab_inc_ Subs_upto_${pTag}`,            type: 'txt',       get: (f, r, p) => p.atcSlabSub },
+        { label: `ABR_ inc_Subs _ upto_${pTag}`,                     type: 'num', d: 2, get: (f, r, p) => p.abrSub },
+        { label: `Thru Rate _inc_Subs_ upto_${pTag}`,                type: 'num', d: 2, get: (f, r, p) => p.thruSub }
+      );
+    }
+
+    if (viewGroup !== 'summary') {
+      const blocks = viewGroup === 'all'
+        ? AUDIT_MONTHLY_BLOCKS
+        : AUDIT_MONTHLY_BLOCKS.filter(b => b.group === viewGroup);
+      for (const blk of blocks) {
+        for (let m = 0; m < MON_LABELS.length; m++) {
+          const mn = MON_LABELS[m];
+          cols.push({
+            label: blk.h(mn),
+            type: blk.d === 0 ? 'int' : 'num',
+            d: blk.d,
+            get: (f, r) => blk.get(r, m)
+          });
+        }
+      }
+    }
+    return cols;
+  }
+
+  function filteredFeeders() {
+    const all = (computedResult && computedResult.usedFeeders) || [];
+    const q = ($('auditDataSearch')?.value || '').trim().toLowerCase();
+    if (!q) return all;
+    return all.filter(f => {
+      const r = R[f.ri];
+      if (!r) return false;
+      const discom = N.Discom[r[0]], zone = N.Zone[r[1]], circle = N.Circle[r[2]], div = N.Division[r[3]], ss = N.SS[r[4]], fdr = r[5];
+      const key = feederKey(discom, div, ss, fdr);
+      return fdr.toLowerCase().includes(q) || ss.toLowerCase().includes(q) || div.toLowerCase().includes(q) ||
+             circle.toLowerCase().includes(q) || zone.toLowerCase().includes(q) || discom.toLowerCase().includes(q) ||
+             key.toLowerCase().includes(q);
+    });
+  }
+
+  function renderSummaryStrip(rows) {
+    const strip = $('auditDataSummaryStrip');
+    if (!strip) return;
+    let ie = 0, se = 0, ca = 0, real = 0;
+    for (let i = 0; i < rows.length; i++) {
+      ie += rows[i].fIE; se += rows[i].fSE; ca += rows[i].fAss; real += rows[i].fReal;
+    }
+    const be = ie > 0 ? se / ie * 100 : 0;
+    const ce = ca > 0 ? real / ca * 100 : 100;
+    const ll = ie > 0 ? 100 - be : 0;
+    const atc = ie > 0 ? 100 - (be * ce / 100) : 0;
+    strip.innerHTML = `
+      <span>Feeders: <b>${rows.length.toLocaleString('en-IN')}</b></span>
+      <span>I.E.: <b>${numStr(ie / 1000, 2)} MU</b></span>
+      <span>S.E.: <b>${numStr(se / 1000, 2)} MU</b></span>
+      <span>Assessment: <b>₹${numStr(ca / 100, 2)} Cr</b></span>
+      <span>Realisation: <b>₹${numStr(real / 100, 2)} Cr</b></span>
+      <span>BE: <b>${be.toFixed(2)}%</b></span>
+      <span>CE: <b>${ce.toFixed(2)}%</b></span>
+      <span>Line Loss: <b>${ll.toFixed(2)}%</b></span>
+      <span>AT&amp;C Loss: <b>${atc.toFixed(2)}%</b></span>`;
+  }
+
+  window.renderAuditDataTab = function (resetPage = false) {
+    if (!computedResult) return;
+    if (resetPage) curPage = 1;
+    const thead = $('auditDataHead'), tbody = $('auditDataBody'), pager = $('auditDataPager');
+    if (!thead || !tbody) return;
+
+    const viewGroup = $('auditDataViewGroup')?.value || 'summary';
+    const pageSize = parseInt($('auditDataPageSize')?.value || '100', 10);
+    const pTag = periodLabel();
+    const [m0, m1] = periodBounds();
+    const rows = filteredFeeders();
+
+    const pill = $('auditDataCountPill');
+    if (pill) pill.textContent = `${rows.length.toLocaleString('en-IN')} Feeders`;
+
+    const hint = $('auditDataHint');
+    if (hint) {
+      hint.innerHTML = `Month-wise <b>AUDIT DATA</b> sheet (${MON_LABELS[m0]}–${MON_LABELS[m1]} 2026) · PTW: <b>${state.includePtw ? 'Deemed CA' : 'Paid'}</b> · Govt: <b>${state.includeGovt ? 'Deemed CA' : 'Paid'}</b> · Subsidy: <b>${state.includeSubsidy ? 'Included' : 'Excluded'}</b> · Download buttons export all ${rows.length.toLocaleString('en-IN')} rows &amp; all 177 month-wise columns`;
+    }
+
+    renderSummaryStrip(rows);
+
+    const cols = buildColumnSchema(viewGroup, pTag);
+    thead.innerHTML = '<tr>' + cols.map(c =>
+      `<th class="${c.type === 'txt' ? 'tx' : ''}" style="position:sticky;top:0;z-index:2;white-space:nowrap;">${esc(c.label)}</th>`
+    ).join('') + '</tr>';
+
+    const totalPages = Math.max(1, Math.ceil(rows.length / pageSize));
+    if (curPage > totalPages) curPage = totalPages;
+    const start = (curPage - 1) * pageSize;
+    const slice = rows.slice(start, start + pageSize);
+
+    if (slice.length === 0) {
+      tbody.innerHTML = `<tr><td colspan="${cols.length}" style="text-align:center;padding:24px;color:var(--ink-3)">No feeders match the current filters/search.</td></tr>`;
+    } else {
+      const needProg = (viewGroup === 'summary' || viewGroup === 'all');
+      tbody.innerHTML = slice.map((f, idx) => {
+        const r = R[f.ri];
+        const p = needProg ? computeProgressiveMetrics(f, m0, m1) : null;
+        return '<tr>' + cols.map(c => {
+          const val = c.key === 'count' ? (start + idx + 1) : c.get(f, r, p);
+          if (c.type === 'txt') return `<td class="tx" style="white-space:nowrap;">${esc(val)}</td>`;
+          if (c.type === 'pct') return `<td>${esc(pctStr(val))}</td>`;
+          if (c.type === 'int') return `<td>${typeof val === 'number' ? val.toLocaleString('en-IN') : esc(val)}</td>`;
+          return `<td>${typeof val === 'number' ? numStr(val, c.d ?? 2) : esc(val)}</td>`;
+        }).join('') + '</tr>';
+      }).join('');
+    }
+
+    if (pager) {
+      const end = Math.min(start + slice.length, rows.length);
+      pager.innerHTML = `
+        <span>Showing <b>${rows.length ? (start + 1).toLocaleString('en-IN') : 0}</b>–<b>${end.toLocaleString('en-IN')}</b> of <b>${rows.length.toLocaleString('en-IN')}</b> feeders</span>
+        <div style="display:flex;gap:6px;align-items:center;">
+          <button class="btn" type="button" id="adPrevFirst" ${curPage <= 1 ? 'disabled' : ''}>« First</button>
+          <button class="btn" type="button" id="adPrev" ${curPage <= 1 ? 'disabled' : ''}>‹ Prev</button>
+          <span>Page <b>${curPage}</b> of <b>${totalPages}</b></span>
+          <button class="btn" type="button" id="adNext" ${curPage >= totalPages ? 'disabled' : ''}>Next ›</button>
+          <button class="btn" type="button" id="adNextLast" ${curPage >= totalPages ? 'disabled' : ''}>Last »</button>
+        </div>`;
+      const go = p => { curPage = Math.max(1, Math.min(totalPages, p)); window.renderAuditDataTab(false); };
+      $('adPrevFirst')?.addEventListener('click', () => go(1));
+      $('adPrev')?.addEventListener('click', () => go(curPage - 1));
+      $('adNext')?.addEventListener('click', () => go(curPage + 1));
+      $('adNextLast')?.addEventListener('click', () => go(totalPages));
+    }
+  };
+
+  function buildAuditDataRows(rows) {
+    const pTag = periodLabel();
+    const [m0, m1] = periodBounds();
+    const cols = buildColumnSchema('all', pTag);
+    const head = cols.map(c => c.label);
+    const body = rows.map(f => {
+      const r = R[f.ri];
+      const p = computeProgressiveMetrics(f, m0, m1);
+      return cols.map(c => {
+        const val = c.get(f, r, p);
+        if (c.type === 'pct') return pctStr(val);
+        if (typeof val === 'number') return c.type === 'int' ? Math.round(val) : rd(val, c.d ?? 2);
+        return val ?? '';
+      });
+    });
+    return { pTag, head, body };
+  }
+
+  function exportAuditDataCsv() {
+    const rows = filteredFeeders();
+    if (!rows.length) { alert('No rows match the current filter.'); return; }
+    const { head, body } = buildAuditDataRows(rows);
+    const dk = state.discom || 'ALL';
+    window.__offlineCsv(`UPPCL_AUDIT_DATA_${dk}_${state.monthFrom}-${state.monthTo}_2026.csv`, head, body);
+  }
+
+  function exportAuditDataXlsx() {
+    if (typeof XLSX === 'undefined') { alert('Excel library not loaded yet.'); return; }
+    const rows = filteredFeeders();
+    if (!rows.length) { alert('No rows match the current filter.'); return; }
+    const btn = $('btnAuditDataXlsx');
+    const origLabel = btn ? btn.innerHTML : '';
+    if (btn) { btn.disabled = true; btn.innerHTML = '⏳ Generating AUDIT DATA (.xlsx)...'; }
+
+    setTimeout(() => {
+      try {
+        const { pTag, head, body } = buildAuditDataRows(rows);
+        const ws = XLSX.utils.aoa_to_sheet([[pTag], head, ...body]);
+        const wb = XLSX.utils.book_new();
+        XLSX.utils.book_append_sheet(wb, ws, 'AUDIT DATA');
+        const dk = state.discom || 'ALL';
+        XLSX.writeFile(wb, `UPPCL_AUDIT_DATA_${dk}_${state.monthFrom}-${state.monthTo}_2026.xlsx`, { compression: rows.length <= 5000 });
+      } catch (err) {
+        console.error('Audit Data XLSX export failed:', err);
+        alert('Excel export encountered an error: ' + err.message + '. Try Export CSV or filter by Discom/Zone first.');
+      } finally {
+        if (btn) { btn.disabled = false; btn.innerHTML = origLabel; }
+      }
+    }, 30);
+  }
+
+  function wireAuditData() {
+    $('auditDataViewGroup')?.addEventListener('change', () => window.renderAuditDataTab(true));
+    $('auditDataPageSize')?.addEventListener('change', () => window.renderAuditDataTab(true));
+    $('auditDataSearch')?.addEventListener('input', () => {
+      clearTimeout(searchTimer);
+      searchTimer = setTimeout(() => window.renderAuditDataTab(true), 200);
+    });
+    $('btnAuditDataCsv')?.addEventListener('click', exportAuditDataCsv);
+    $('btnAuditDataXlsx')?.addEventListener('click', exportAuditDataXlsx);
+    if ($('tabAuditData')?.classList.contains('active') && computedResult) {
+      window.renderAuditDataTab(false);
+    }
+  }
+
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', wireAuditData);
+  else wireAuditData();
 })();
 
