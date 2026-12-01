@@ -659,7 +659,7 @@
 <ul>
 <li><b>Version 2</b> — billing is rebuilt directly from the raw consumer master files (one file per division per month, Apr–Oct 2026) with the verified rules below across all 5 DISCOMs (PVVNL, DVVNL, MVVNL, PUVVNL, KESCO). Feeder universe (26,615 outgoing feeders), names, zones, area, nature and the <i>Feeder Added in month</i> tag match V1.</li>
 <li>Input energy (I.E.) is taken unchanged from V1 (MDM <i>Total Energy Consumption</i> of the month; blank = 0).</li>
-<li>Consumers are mapped to feeders on Division + Substation + Feeder (KESCO: Division + Feeder), ignoring case, extra spaces and repeated underscores. Consumers whose FEEDER field holds only the feeder code are added to the feeder with that code. Consumers filed under division code <code>DIV190263</code> (not in the division master) are mapped on Substation + Feeder.</li>
+<li>Consumers are mapped to feeders on Division + Substation + Feeder (KESCO: Division + Feeder), ignoring case, extra spaces and repeated underscores. Consumers filed under division code <code>DIV190263</code> (not in the division master) are mapped on Substation + Feeder.</li>
 </ul>
 <h4>2. Consumer-master logic (per consumer, per month)</h4>
 <ul>
@@ -671,8 +671,8 @@
 </ul>
 <h4>3. Progressive calculation (Apr–Oct 2026)</h4>
 <ul>
-<li><code>Realisation = PTW paid + Govt CA_ex_Subs (deemed) + Others paid</code> (default: IE 90,295.69 MU, SE 65,703.44 MU, Assessment ₹40,613.37 Cr, Realisation ₹34,813.96 Cr, BE 72.76%, CE 85.72%, Line Loss 27.24%, AT&amp;C Loss 37.63%).</li>
-<li><b>Include PTW</b>: PTW realisation = PTW CA_ex_Subs instead of PTW paid (Realisation ₹35,766.85 Cr, CE 88.07%, AT&amp;C Loss 35.92%).</li>
+<li><code>Realisation = PTW paid + Govt CA_ex_Subs (deemed) + Others paid</code> (default: IE 90,295.69 MU, SE 64,088.48 MU, Assessment ₹39,664.52 Cr, Realisation ₹33,958.71 Cr, BE 70.98%, CE 85.61%, Line Loss 29.02%, AT&amp;C Loss 39.23%).</li>
+<li><b>Include PTW</b>: PTW realisation = PTW CA_ex_Subs instead of PTW paid (Realisation ₹34,854.22 Cr, CE 87.87%, AT&amp;C Loss 37.63%).</li>
 <li><b>Include Govt</b> (default on): Govt realisation = Govt CA_ex_Subs (deemed). Unticked: Govt paid.</li>
 <li><b>Include Subsidy</b>: adds <code>PTW_SUBS + PTW tariff + Others tariff + powerloom subsidy</code> to both assessment and realisation.</li>
 <li><code>Billing Efficiency = Sold / Input × 100</code>; <code>Line Loss = 100 − BE</code>; <code>Collection Efficiency = Realisation / Assessment × 100</code> (100% when assessment is 0); <code>AT&amp;C Loss = 100 − BE × CE / 100</code>.</li>
@@ -686,5 +686,5 @@
 </div>
 </div>
 </div>
-<script src="https://cdn.jsdelivr.net/npm/chart.js"></script><script src="data/feeders.js?v=20261201_112700"></script><script src="data/xlsx.full.min.js"></script><script src="dashboard_app.js?v=20261201_112700"></script></body>
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script><script src="data/feeders.js?v=20261201_115500"></script><script src="data/xlsx.full.min.js"></script><script src="dashboard_app.js?v=20261201_115500"></script></body>
 </html>
