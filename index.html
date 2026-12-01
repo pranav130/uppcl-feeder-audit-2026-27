@@ -409,6 +409,27 @@
 </table>
 </div>
 </section>
+<!-- ── RAW DATA CATEGORY-WISE PERFORMANCE SUMMARY TABLE ── -->
+<section class="panel" style="margin-top: 16px;">
+<div class="ph">
+<div>
+<h2>🗄️ Category-wise Performance Summary (Raw Consumer Master Data)</h2>
+<p class="hint" id="rawCatTableHint">Raw unfiltered data from D:\MASTER DATA\FY 26-27 (all consumers &amp; feeders; no CEIL, outlier, normative, or date-window exclusions)</p>
+</div>
+<div style="display:flex;gap:10px;align-items:center;flex-wrap:wrap;">
+<button class="btn" id="btnExportRawCategoryCsv" style="padding:5px 10px;font-size:12px;background:var(--surface-2);color:var(--ink-2);border:1px solid var(--line-2);border-radius:6px;cursor:pointer;font-weight:500;display:inline-flex;align-items:center;gap:4px;" title="Export Raw Category Summary to CSV" type="button">⬇ Export CSV</button>
+</div>
+</div>
+<div class="tw">
+<table id="tblByRawCategory">
+<thead></thead>
+<tbody id="byRawCategoryBody">
+<tr><td colspan="10" style="text-align:center;padding:16px;color:var(--ink-3)">Loading raw category summary...</td></tr>
+</tbody>
+<tfoot id="byRawCategoryFoot"></tfoot>
+</table>
+</div>
+</section>
 </div>
 
 <!-- ── SECTION 3: CRITICAL FEEDER ANALYSIS ── -->
@@ -739,5 +760,5 @@
 </div>
 </div>
 </div>
-<script src="https://cdn.jsdelivr.net/npm/chart.js"></script><script src="data/feeders.js?v=20261201_121000"></script><script src="data/xlsx.full.min.js"></script><script src="dashboard_app.js?v=20261201_121000"></script></body>
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script><script src="data/feeders.js?v=20261201_121000"></script><script src="data/xlsx.full.min.js"></script><script src="dashboard_app.js?v=20261201_133000"></script></body>
 </html>

@@ -3901,3 +3901,195 @@ window.__offlineCsv = function(filename, head, body) {
   else wireAuditData();
 })();
 
+
+
+// ── Raw Consumer Master Data: Category-wise Performance Summary (D:\MASTER DATA\FY 26-27) ──
+window.__RAW_CATEGORY_DATA = {"DAKSHINANCHAL":{"Apr":{"PTW":[383841,337425,3004069.1944,709608.7511,14296.5205,43.0855,76762.8737,3300055.9564],"Govt":[128605,115456,674544.9788,108121.4555,9835.38,11645.0387,0.0,765199.2858],"Others":[7451342,5808694,11105935.0843,13580086.576,1029189.8782,81146.8535,7042.2778,14045494.3173]},"May":{"PTW":[398054,350926,3144519.1559,300544.6821,3866.1482,59.8142,24242.587,3444947.0428],"Govt":[137496,122774,731604.9258,174386.2013,12999.0721,15144.0408,0.0,834342.4122],"Others":[8064737,6293818,12201835.6584,1934221.9893,-102224.0381,70698.2866,7678.4452,15398718.122]},"Jun":{"PTW":[399868,352726,3214138.6259,278069.9014,3324.9459,84.5046,21419.6456,3514705.3878],"Govt":[137681,122797,732771.4387,283651.7994,23753.1543,7997.7352,0.0,836427.2198],"Others":[8090262,6316099,12281547.5515,1716270.8688,674789.2548,88804.5163,8326.0912,15488884.948]},"Jul":{"PTW":[402993,355832,3322702.0539,807303.4349,12083.277,74.9443,90802.6472,3623497.2758],"Govt":[137889,122755,768989.5086,140553.5198,11049.5738,8362.0566,0.0,873047.8429],"Others":[8112874,6333797,13267124.6788,3404203.2111,534608.8285,96656.3729,8353.4628,16491978.1621]},"Aug":{"PTW":[404322,357153,3341704.0214,1020779.9766,1132.8871,46.1115,83230.4988,3642534.2683],"Govt":[138055,122824,770438.5913,134538.0731,13697.8062,9098.5556,0.0014,874772.3005],"Others":[8128495,6345442,13311723.3667,1805849.5372,44055.2954,93523.0931,8977.3093,16546657.4371]},"Sep":{"PTW":[404809,357631,3352452.1349,258327.2655,2153.897,47.5798,19446.2544,3653311.6318],"Govt":[138393,123030,771781.0238,171885.5089,12745.3751,3999.4574,0.0001,876501.6531],"Others":[8149219,6362452,13381579.8356,1933356.0295,-762613.8583,91730.5248,9697.2254,16623919.1549]},"Oct":{"PTW":[406283,359072,3366132.1599,506956.5579,-19640.902,74.2415,46074.0316,3667292.5318],"Govt":[138944,123545,774744.5556,111144.7644,8832.2597,9085.496,0.0301,879906.5838],"Others":[8167500,6376178,13419262.0672,1514194.7813,76366.0606,86898.5955,9317.4262,16675934.9239]}},"KESCO":{"Apr":{"PTW":[26,16,100.75,5.393,0.3036,0.4362,0.3746,153.25],"Govt":[9789,7993,109738.51,11500.7208,38007.0558,406.1996,0.0,134215.9725],"Others":[1009490,704024,2427786.7555,249569.4706,18978.878,19434.1488,72.5685,3304797.2835]},"May":{"PTW":[26,16,100.75,4.8958,0.409,0.3613,0.4327,153.25],"Govt":[10156,8322,114564.61,16287.993,1175.4913,316.114,0.0,139476.6225],"Others":[1090081,770995,2609231.9645,248323695.9999,23854.5137,22716.7141,74.2512,3518971.0525]},"Jun":{"PTW":[26,16,100.75,4.6504,0.2607,0.2006,0.2243,153.25],"Govt":[10195,8348,114867.01,15164.3516,942.4105,1065.345,0.0,139923.2225],"Others":[1092633,772921,2620923.2145,8470614.7438,87659.8665,27569.1938,65.178,3537341.6525]},"Jul":{"PTW":[26,16,109.25,5.0726,0.2214,0.1419,0.2467,161.75],"Govt":[10197,8342,116787.21,14715.7038,1192.262,2395.6889,0.0,141869.4225],"Others":[1095107,774428,2748726.0305,427039.6275,85040.2133,31573.7299,53.5341,3668703.8685]},"Aug":{"PTW":[27,17,116.75,4.2013,0.1937,0.2593,0.1892,169.25],"Govt":[10199,8339,116776.21,14851.1242,1078.4543,574.2337,0.0,141878.4225],"Others":[1096940,775753,2749328.4305,422699.8506,30201.6864,27145.8145,56.9776,3676136.9185]},"Sep":{"PTW":[27,17,116.75,5.5977,0.2245,0.1461,0.2419,169.25],"Govt":[10238,8372,117013.01,13747.4261,835.9997,669.6667,0.0,142128.2225],"Others":[1098943,777196,2759549.6305,404534.7093,23853.974,26117.0214,62.4326,3683474.2185]},"Oct":{"PTW":[27,17,116.75,5.1109,0.3067,0.2056,0.3347,169.25],"Govt":[10257,8304,116777.71,15280.958,1271.8207,4038.9544,0.0,142237.9225],"Others":[1101027,778687,2765367.793,317798.9425,23720.4647,23958.1598,66.9565,3692923.8685]}},"MADHYANCHAL":{"Apr":{"PTW":[368349,325151,1584825.7697,229723.8372,2296.3121,34.9053,25135.3211,1745077.5173],"Govt":[156755,137161,651061.0308,121763.2286,9173.104,3815.5882,0.0001,806287.4566],"Others":[11592702,9784656,16486344.6171,3032205.1495,-1062671.8452,94391.2191,14044.9847,19769517.4118]},"May":{"PTW":[376276,332415,1629022.6822,98526.9055,1084.5222,49.4568,10135.5464,1791720.0922],"Govt":[161502,141002,680018.2488,135228.4756,9167.0323,6281.6036,0.0,850924.7473],"Others":[11980705,10082352,17167543.879,2841911.4148,-1518094.7933,95381.6274,14631.2837,20608150.3833]},"Jun":{"PTW":[378583,334708,1643863.7797,109082.9997,1198.6035,40.6992,10279.5834,1806655.0022],"Govt":[162009,141709,683452.2535,141476.2503,5775.9193,6992.7236,0.0,853875.7971],"Others":[12031365,10130011,17362806.9611,2713503.6014,3886475.1765,120214.1301,15996.4866,20845925.6309]},"Jul":{"PTW":[381191,337305,1698511.8215,436139.1472,4590.8944,41.1979,51430.4349,1861384.044],"Govt":[162471,142173,725360.0562,135948.0326,12065.0874,4780.5368,0.0004,895800.0058],"Others":[12071898,10167044,18699810.116,3491794.596,411324.0354,130487.5149,15815.6866,22196790.4883]},"Aug":{"PTW":[384153,340275,1718475.4815,440090.0989,-890.6443,47.2196,40722.725,1881343.829],"Govt":[162774,142444,726395.2382,139550.6127,8668.283,8649.8527,0.0001,897328.5647],"Others":[12102239,10195838,18785031.3749,3590250.852,-3715891.4244,124453.0952,17403.6748,22257537.2517]},"Sep":{"PTW":[386017,342141,1727395.4315,130204.6773,880.4029,56.5989,13396.7579,1890240.829],"Govt":[163140,142816,729666.3382,138533.2068,9843.469,6290.2635,0.1506,900698.3797],"Others":[12138609,10228645,18886196.0488,2488971.4119,72861.5726,118745.163,18774.3633,22372744.2366]},"Oct":{"PTW":[401117,357232,1809354.0522,574246.1343,-19275.1279,87.9904,70894.9479,1972240.454],"Govt":[163598,143357,737579.8622,120294.5559,-396.0267,16116.5389,0.0033,908785.4487],"Others":[12168254,10253682,18966727.8286,2160349.4493,54181.9835,139679.7649,18942.0653,22461689.9667]}},"PASCHIMANCHAL":{"Apr":{"PTW":[573715,533003,3545702.993,733823.9876,6366.5164,65.7006,69067.1316,3770502.9107],"Govt":[85042,72887,540970.7236,75630.3182,6608.1288,6415.5982,0.0002,648610.9939],"Others":[9371523,7526395,24206357.4762,9910634.1671,1767.4514,162181.2122,10060.0712,29520205.646]},"May":{"PTW":[574808,534071,3553340.333,453511.9258,2997.6575,88.3732,28509.4404,3778325.7007],"Govt":[85463,73207,543321.3986,84343.749,6200.0939,10299.7422,0.0001,653630.7439],"Others":[9402422,7551986,24320828.1122,3150853.1511,298103.4862,174347.2577,10211.84,29651634.001]},"Jun":{"PTW":[576034,535303,3598702.1605,458971.7123,3784.5593,77.5864,28955.5095,3823637.3582],"Govt":[85781,73541,545437.6961,103151.1531,9110.3337,5509.9599,0.0002,654293.5094],"Others":[9431961,7576172,24482349.0422,63679586.7063,912406.5837,218408.4054,11647.0091,29825512.3943]},"Jul":{"PTW":[577402,536663,3650048.03,751185.1237,2944.6038,63.0614,79401.6437,3875111.5527],"Govt":[86012,73536,570539.5841,95059.251,10496.5317,7308.3051,0.0001,682238.4974],"Others":[9461452,7607398,25655230.7457,4211718.1467,1300724.6468,232795.7242,12016.8048,30993401.311]},"Aug":{"PTW":[578779,538075,3672893.99,797467.8719,69.7476,38.4649,78505.1481,3895799.0927],"Govt":[86536,73948,572925.3341,84735.9366,8025.4987,4715.1446,0.0,685099.3974],"Others":[9481486,7627959,25743578.8912,43287286.7883,-899764.1757,221512.7306,13147.5329,31100536.8858]},"Sep":{"PTW":[579291,538607,3709582.1225,374273.675,1844.3651,50.085,35189.4001,3932470.6702],"Govt":[87224,74577,576665.0891,86472.0505,8446.8507,4399.2993,0.0037,689525.6024],"Others":[9507967,7649612,25848196.3162,5534441.7022,299412.9838,222923.5852,15763.2758,31225021.194]},"Oct":{"PTW":[580008,539311,3726907.9725,693550.1684,-700.412,54.4835,75756.5965,3949864.8452],"Govt":[87531,74818,579558.7391,88709.7574,7915.7295,13500.3197,0.0006,690601.7524],"Others":[9531986,7666934,25906129.5724,35001806.4171,265789.9898,218097.5646,12890.5223,31325719.8988]}},"POORVANCHAL":{"Apr":{"PTW":[483382,412559,1426666.8401,328956.4003,5323.0258,51.0958,49939.1898,1626395.6886],"Govt":[156355,145147,852650.3659,142195.0304,13742.2222,11087.7294,0.0079,966729.0199],"Others":[13100896,10834277,17068671.566,12250957.6192,1145927.346,96121.8382,22704.727,20908317.3293]},"May":{"PTW":[485418,414554,1431825.3401,75453.8711,824.5697,63.4374,8922.1142,1631684.5636],"Govt":[156791,145218,852714.8809,230852.171,44.443,11340.1988,0.0055,968829.4549],"Others":[13158035,10885219,17180599.8838,4404067.1316,1064919.3054,81481.3531,22204.4872,21039110.2173]},"Jun":{"PTW":[487790,416865,1438123.5901,81209.8607,961.6919,77.2401,8186.0312,1638195.5636],"Govt":[157220,145603,855000.2809,1093156.6634,-64855.2035,14522.9394,0.0,971714.8299],"Others":[13195242,10902044,17281986.6758,7862619.6504,-247890.2088,103262.7078,25145.112,21153873.6188]},"Jul":{"PTW":[490646,419626,1479455.3701,328301.7918,4975.793,61.9414,46484.6113,1679839.4336],"Govt":[157642,145831,896733.6985,170802.8445,21166.2664,7408.9468,0.0002,1013790.9825],"Others":[13232896,10932780,18689759.7164,3697419.7423,-931515.9501,107333.5746,23058.0041,22583858.7509]},"Aug":{"PTW":[493848,422798,1490137.5201,380566.978,-1542.9634,49.1444,57917.8736,1690634.4586],"Govt":[157941,146049,898885.0265,215420.9128,17594.1305,8980.8088,0.0004,1015831.8355],"Others":[13261125,10957292,18750819.0475,3533854.3127,-148071.4565,100803.05,25517.2322,22685717.5249]},"Sep":{"PTW":[495095,424011,1495147.6451,92752.3059,783.2976,53.3558,9395.5713,1695777.5836],"Govt":[158829,146848,902387.0025,188028.4911,12345.5861,6903.708,0.0661,1019400.3365],"Others":[13295974,10986776,18792440.8,2634323.4484,-1246880.2045,97712.4829,27042.8363,22742628.1779]},"Oct":{"PTW":[497093,425986,1500917.2951,390765.7132,-7839.3568,67.1218,47955.7136,1701622.3586],"Govt":[159317,147192,904445.3775,165687.8735,9131.9274,11001.0591,0.0131,1022642.1615],"Others":[13327259,10984048,18822817.391,2523743.1346,702898.6484,96396.0496,28577.122,22815517.769]}}};
+(function () {
+  const RAW = window.__RAW_CATEGORY_DATA || {};
+  const $ = id => document.getElementById(id);
+  const nf = (n, d = 0) => (Number(n) || 0).toLocaleString('en-IN', { minimumFractionDigits: d, maximumFractionDigits: d });
+  let sortCol = 'billable', sortDir = -1;
+
+  const DISCOM_KEY = {
+    '': 'ALL',
+    'ALL': 'ALL',
+    'PVVNL': 'PASCHIMANCHAL',
+    'PASCHIMANCHAL': 'PASCHIMANCHAL',
+    'DVVNL': 'DAKSHINANCHAL',
+    'DAKSHINANCHAL': 'DAKSHINANCHAL',
+    'MVVNL': 'MADHYANCHAL',
+    'MADHYANCHAL': 'MADHYANCHAL',
+    'PUVVNL': 'POORVANCHAL',
+    'POORVANCHAL': 'POORVANCHAL',
+    'KESCO': 'KESCO'
+  };
+
+  function rawCategoryRows() {
+    const m0 = MON_INDEX[state.monthFrom] ?? 0;
+    const m1 = MON_INDEX[state.monthTo] ?? (MON_LABELS.length - 1);
+    const validM0 = Math.min(m0, m1);
+    const validM1 = Math.max(m0, m1);
+    const dk = DISCOM_KEY[(state.discom || '').toUpperCase()] || 'ALL';
+    const discoms = dk === 'ALL' ? Object.keys(RAW) : (RAW[dk] ? [dk] : []);
+    const lastMon = MON_LABELS[validM1];
+
+    const cats = {
+      PTW:    { category: 'PTW', desc: 'Private tube wells (supply type 5x)', totalRows: 0, billable: 0, seMwh: 0, caLakh: 0, realLakh: 0, subLakh: 0, loadKw: 0 },
+      Govt:   { category: 'Govt', desc: 'Govt connections (GOVT_FLG = Govt)', totalRows: 0, billable: 0, seMwh: 0, caLakh: 0, realLakh: 0, subLakh: 0, loadKw: 0 },
+      Others: { category: 'Others', desc: 'All other consumers', totalRows: 0, billable: 0, seMwh: 0, caLakh: 0, realLakh: 0, subLakh: 0, loadKw: 0 }
+    };
+
+    for (const d of discoms) {
+      const dm = RAW[d]; if (!dm) continue;
+      const snap = dm[lastMon];
+      if (snap) {
+        for (const cat of ['PTW', 'Govt', 'Others']) {
+          const v = snap[cat]; if (!v) continue;
+          cats[cat].totalRows += v[0] || 0;
+          cats[cat].billable += v[1] || 0;
+          cats[cat].loadKw += v[2] || 0;
+        }
+      }
+      for (let m = validM0; m <= validM1; m++) {
+        const ml = MON_LABELS[m];
+        const mm = dm[ml]; if (!mm) continue;
+        for (const cat of ['PTW', 'Govt', 'Others']) {
+          const v = mm[cat]; if (!v) continue;
+          const se = v[3] || 0;
+          let ca = v[4] || 0;
+          const paid = v[5] || 0;
+          const sub = v[6] || 0;
+          let real = paid;
+          if (cat === 'PTW' && state.includePtw) real = ca;
+          if (cat === 'Govt' && state.includeGovt) real = ca;
+          if (state.includeSubsidy) {
+            ca += sub;
+            real += sub;
+          }
+          cats[cat].seMwh += se;
+          cats[cat].caLakh += ca;
+          cats[cat].realLakh += real;
+          cats[cat].subLakh += sub;
+        }
+      }
+    }
+
+    const rows = Object.values(cats).map(c => {
+      const mu = c.seMwh / 1000, cr = c.caLakh / 100, rc = c.realLakh / 100;
+      return {
+        ...c,
+        billedMu: mu,
+        assessmentCr: cr,
+        realisedCr: rc,
+        subCr: c.subLakh / 100,
+        abr: mu > 0 ? cr * 10 / mu : 0,
+        ce: cr > 0 ? rc / cr * 100 : (rc > 0 ? 100 : 0)
+      };
+    });
+
+    const tot = rows.reduce((t, r) => {
+      t.totalRows += r.totalRows;
+      t.billable += r.billable;
+      t.loadKw += r.loadKw;
+      t.billedMu += r.billedMu;
+      t.assessmentCr += r.assessmentCr;
+      t.realisedCr += r.realisedCr;
+      t.subCr += r.subCr;
+      return t;
+    }, { totalRows: 0, billable: 0, loadKw: 0, billedMu: 0, assessmentCr: 0, realisedCr: 0, subCr: 0 });
+
+    tot.abr = tot.billedMu > 0 ? tot.assessmentCr * 10 / tot.billedMu : 0;
+    tot.ce = tot.assessmentCr > 0 ? tot.realisedCr / tot.assessmentCr * 100 : 0;
+    rows.forEach(r => {
+      r.share = tot.billable > 0 ? r.billable / tot.billable * 100 : 0;
+      r.seShare = tot.billedMu > 0 ? r.billedMu / tot.billedMu * 100 : 0;
+    });
+    return { rows, tot, validM0, validM1 };
+  }
+
+  const COLS = [
+    ['category', 'Category', 'tx'], ['billable', 'Billable Cons.'], ['share', 'Cons. share %'], ['billedMu', 'Sold MU'],
+    ['seShare', 'SE share %'], ['assessmentCr', 'Assessed ₹Cr'], ['realisedCr', 'Realised ₹Cr'], ['subCr', 'Subsidy ₹Cr'],
+    ['abr', 'ABR ₹/kWh'], ['ce', 'Coll. Eff. %']
+  ];
+
+  function setHead() {
+    const thead = document.querySelector('#tblByRawCategory thead');
+    if (!thead || thead.dataset.rawWired) return;
+    thead.dataset.rawWired = '1';
+    thead.innerHTML = '<tr>' + COLS.map(([k, l, c]) => `<th class="${c || ''}" data-rcol="${k}" style="cursor:pointer">${l} <span class="sort-ico">↕</span></th>`).join('') + '</tr>';
+    thead.querySelectorAll('th[data-rcol]').forEach(th => th.addEventListener('click', () => {
+      const k = th.dataset.rcol;
+      if (sortCol === k) sortDir *= -1; else { sortCol = k; sortDir = -1; }
+      renderRawCategoryTable();
+    }));
+  }
+
+  function renderRawCategoryTable() {
+    const tbody = $('byRawCategoryBody'), tfoot = $('byRawCategoryFoot');
+    if (!tbody) return;
+    setHead();
+    const { rows, tot, validM0, validM1 } = rawCategoryRows();
+    const hint = $('rawCatTableHint');
+    if (hint) {
+      hint.innerHTML = `Raw consumer master data from <code>D:\MASTER DATA\FY 26-27</code> (all consumers &amp; feeders; no CEIL, outlier, normative, or date-window exclusions) · ${MON_LABELS[validM0]}–${MON_LABELS[validM1]} 2026 · <b>billable (OPR_FLG='Y') and load as of ${MON_LABELS[validM1]} 2026</b> · follows Discom, Month &amp; PTW / Govt / Subsidy checkboxes`;
+    }
+    rows.sort((a, b) => {
+      const x = a[sortCol], y = b[sortCol];
+      return typeof x === 'string' ? sortDir * x.localeCompare(y) : sortDir * ((x || 0) - (y || 0));
+    });
+    document.querySelectorAll('#tblByRawCategory th[data-rcol]').forEach(th => {
+      th.classList.toggle('sorted', th.dataset.rcol === sortCol);
+      th.querySelector('.sort-ico').textContent = th.dataset.rcol === sortCol ? (sortDir === 1 ? '▲' : '▼') : '↕';
+    });
+    const ceCol = ce => ce < 70 ? 'var(--crit)' : ce < 90 ? 'var(--warn)' : 'var(--good)';
+    tbody.innerHTML = rows.map(r => `<tr>
+      <td class="tx" style="font-weight:600;color:var(--accent)">${r.category}<span style="font-size:11px;color:var(--ink-3);font-weight:normal;margin-left:6px">${r.desc}</span></td>
+      <td style="font-weight:600">${nf(r.billable)}</td><td>${nf(r.share, 2)}%</td><td>${nf(r.billedMu, 2)}</td><td>${nf(r.seShare, 2)}%</td>
+      <td>₹${nf(r.assessmentCr, 2)}</td><td>₹${nf(r.realisedCr, 2)}</td><td>${state.includeSubsidy ? '₹' + nf(r.subCr, 2) : '—'}</td>
+      <td style="font-weight:600">₹${nf(r.abr, 2)}</td><td style="font-weight:600;color:${ceCol(r.ce)}">${nf(r.ce, 2)}%</td></tr>`).join('');
+    const dLabel = state.discom || 'ALL';
+    if (tfoot) tfoot.innerHTML = `<tr class="grand">
+      <td class="tx" style="font-weight:700">Total (${dLabel}) · ${nf(tot.totalRows)} raw rows · load ${nf(tot.loadKw / 1000, 2)} MW</td>
+      <td style="font-weight:700">${nf(tot.billable)}</td><td>100%</td><td style="font-weight:700">${nf(tot.billedMu, 2)}</td><td>100%</td>
+      <td style="font-weight:700">₹${nf(tot.assessmentCr, 2)}</td><td style="font-weight:700">₹${nf(tot.realisedCr, 2)}</td>
+      <td style="font-weight:700">${state.includeSubsidy ? '₹' + nf(tot.subCr, 2) : '—'}</td>
+      <td style="font-weight:700">₹${nf(tot.abr, 2)}</td><td style="font-weight:700;color:${ceCol(tot.ce)}">${nf(tot.ce, 2)}%</td></tr>`;
+  }
+
+  function downloadCsv(name, head, rows) {
+    const q = v => { const s = String(v ?? ''); return /[",\n]/.test(s) ? '"' + s.replace(/"/g, '""') + '"' : s; };
+    const out = [head.map(q).join(',')].concat(rows.map(r => r.map(q).join(',')));
+    const blob = new Blob(['\uFEFF' + out.join('\r\n')], { type: 'text/csv;charset=utf-8;' });
+    const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = name;
+    document.body.appendChild(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(a.href), 1000);
+  }
+
+  function exportRawCategoryCsv() {
+    const { rows, tot, validM0, validM1 } = rawCategoryRows();
+    const head = ['Category', 'Raw Total Rows (' + MON_LABELS[validM1] + ')', 'Billable Consumers (' + MON_LABELS[validM1] + ')', 'Consumer share %', 'Raw Sold Energy (MU)', 'SE share %', 'Raw Assessment (Rs Cr)', 'Raw Realisation (Rs Cr)', 'Raw Subsidy (Rs Cr)', 'ABR (Rs/kWh)', 'Collection Efficiency %'];
+    const r2 = x => Math.round(x * 100) / 100;
+    const body = rows.map(r => [r.category, Math.round(r.totalRows), Math.round(r.billable), r2(r.share), r2(r.billedMu), r2(r.seShare), r2(r.assessmentCr), r2(r.realisedCr), state.includeSubsidy ? r2(r.subCr) : '', r2(r.abr), r2(r.ce)]);
+    body.push(['Total (' + (state.discom || 'ALL') + ')', Math.round(tot.totalRows), Math.round(tot.billable), 100, r2(tot.billedMu), 100, r2(tot.assessmentCr), r2(tot.realisedCr), state.includeSubsidy ? r2(tot.subCr) : '', r2(tot.abr), r2(tot.ce)]);
+    body.push(['Load (kW, ' + MON_LABELS[validM1] + ', OPR_FLG=Y)', r2(tot.loadKw)]);
+    body.push(['Filters', `${MON_LABELS[validM0]}-${MON_LABELS[validM1]} 2026; PTW ${state.includePtw ? 'deemed' : 'paid'}; Govt ${state.includeGovt ? 'deemed' : 'paid'}; Subsidy ${state.includeSubsidy ? 'included' : 'excluded'}`]);
+    downloadCsv(`UPPCL_Raw_Category_Summary_${state.discom || 'ALL'}_${MON_LABELS[validM0]}-${MON_LABELS[validM1]}.csv`, head, body);
+  }
+
+  function wire() {
+    const b = $('btnExportRawCategoryCsv');
+    if (b) b.addEventListener('click', exportRawCategoryCsv);
+    const origRender = window.renderCategoryTable;
+    if (typeof origRender === 'function') {
+      window.renderCategoryTable = function () {
+        origRender.apply(this, arguments);
+        renderRawCategoryTable();
+      };
+    }
+    renderRawCategoryTable();
+  }
+
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', () => setTimeout(wire, 10));
+  else setTimeout(wire, 10);
+})();
