@@ -64,7 +64,7 @@ window.onFilterOptionChanged = function(el) {
 
 /* ═══════════════════════════════════════════════════════════════
    UPPCL 11KV Feeder PSR Dashboard · Unified Reactive Engine
-   - 26,655 feeders in-memory calculation (12ms instantaneous)
+   - 26,615 feeders in-memory calculation (12ms instantaneous)
    - Exact multi-tier cascade (Zone, Circle, Division, Area, Nature)
    - Complete isolation (AGRA strictly matches AGRA, never Prayagraj)
    - Works flawlessly both on Live DB (localhost) and GitHub Pages
@@ -1922,7 +1922,7 @@ function renderProgressiveSummaryTable(groups) {
 
   const hintEl = document.getElementById('summaryTableHint');
   if (hintEl) {
-    const totalCount = grandTotal.total_feeders > 0 ? fmt(grandTotal.total_feeders) : '26,655';
+    const totalCount = grandTotal.total_feeders > 0 ? fmt(grandTotal.total_feeders) : '26,615';
     hintEl.innerHTML = `Feeder count distribution across loss slabs for <b>${periodTag}</b> (${totalCount} total feeders) · Click column headers to sort · Click ▶ on Discom row to unfold/fold zones`;
   }
 
@@ -3532,7 +3532,7 @@ window.__offlineCsv = function(filename, head, body) {
     setHead();
     const { rows, tot, m1 } = categoryRows();
     const hint = $('catTableHint');
-    if (hint) hint.innerHTML = `Consumer category split from the audit file (PTW = supply type 5x, Govt = GOVT_FLG 'Govt', Others = rest) · ${state.monthFrom}–${state.monthTo} 2026 · <b>billable consumers and load as of ${MON_LABELS[m1]} 2026</b> · realisation follows the PTW / Govt / Subsidy checkboxes`;
+    if (hint) hint.innerHTML = `Consumer category split from consumer master (V2 · PTW = supply type 5x, Govt = GOVT_FLG 'Govt', Others = rest) · ${state.monthFrom}–${state.monthTo} 2026 · <b>billable consumers and load as of ${MON_LABELS[m1]} 2026</b> · realisation follows the PTW / Govt / Subsidy checkboxes`;
     rows.sort((a, b) => {
       const x = a[sortCol], y = b[sortCol];
       return typeof x === 'string' ? sortDir * x.localeCompare(y) : sortDir * ((x || 0) - (y || 0));

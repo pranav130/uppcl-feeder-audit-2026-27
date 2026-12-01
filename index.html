@@ -105,6 +105,7 @@
 <span class="tag-badge ptw-on" id="govtStatusBadge">Govt: DEEMED (100%)</span>
 <span class="tag-badge ptw-off" id="subsidyStatusBadge">Subsidy: EXCLUDED</span>
 <span class="tag-badge">Data Period: April 2026 – October 2026</span>
+<span class="tag-badge ptw-on" title="Billing rebuilt from the raw consumer master files with the verified rules; I.E. from V1">Source: Consumer master (verified rules) · V2</span>
 <span class="tag-badge">Financial Year: FY 2026-27</span>
 </div>
 <div style="display: flex; gap: 8px; align-items: center; flex-wrap: wrap;">
@@ -619,59 +620,29 @@
 <button class="modal-close" id="filterGuideCloseBtn">×</button>
 </div>
 <div class="modal-body">
-<p style="margin-bottom: 16px; font-weight: 500;">Comprehensive operational guide to the 7 interactive filter checkboxes and their exact impact on feeder populations, calculation scopes, and revenue accounting:</p>
-<div style="display: grid; gap: 16px;">
-
-<div style="border-left: 3px solid var(--accent); padding-left: 14px;">
-<h4 style="color: var(--ink); font-size: 14px; margin-bottom: 4px; display: flex; align-items: center; gap: 8px;">
-<span>A. Exclude Abnormal Assessment</span>
-<span class="tag-badge" style="font-size: 10px;">Feeder Exclusion Filter</span>
-</h4>
-<p><strong>Implemented Rule:</strong> Evaluates feeder billing data where Average Billing Rate (ABR) exceeds <code>₹50/kWh</code> OR where progressive Assessment exceeds <code>₹100 Lakhs (₹1 Crore)</code> with zero sold energy.</p>
-<p><strong>Selecting the Checkbox:</strong> Excludes these statistical outlier feeders entirely from the active calculation population (affecting Input Energy, Sold Energy, Assessment, Realization, and Feeder Counts across all cards and tables).</p>
-<p><strong>Deselecting the Checkbox (Default):</strong> Keeps all feeders included transparently in calculations regardless of abnormal assessment anomalies.</p>
+<p style="margin-bottom:16px;font-weight:500;">What each checkbox does (V2 · consumer master Apr–Oct 2026, verified rules):</p>
+<div style="display:grid;gap:16px;">
+<div style="border-left:3px solid var(--accent);padding-left:14px;">
+<h4 style="color:var(--ink);font-size:14px;margin-bottom:4px;">A. Exclude Abnormal Assessment <span class="tag-badge" style="font-size:10px;">Feeder exclusion</span></h4>
+<p>Drops feeders whose progressive ABR is above ₹50/kWh, or whose assessment is above ₹1 Crore with zero sold energy. Off by default.</p>
 </div>
-
-<div style="border-left: 3px solid var(--accent); padding-left: 14px;">
-<h4 style="color: var(--ink); font-size: 14px; margin-bottom: 4px; display: flex; align-items: center; gap: 8px;">
-<span>B. Exclude Billed &gt; Input</span>
-<span class="tag-badge" style="font-size: 10px;">Feeder Exclusion Filter</span>
-</h4>
-<p><strong>Implemented Rule:</strong> Identifies feeders where progressive Billed Energy (Sold Energy) exceeds Input Energy, producing a negative line loss condition (Flag bit 2).</p>
-<p><strong>Selecting the Checkbox:</strong> Excludes feeders with Billed &gt; Input from the active dashboard calculations and summaries.</p>
-<p><strong>Deselecting the Checkbox (Default):</strong> Retains these feeders in the dataset, ensuring the entire network is accounted for without hiding negative loss anomalies.</p>
+<div style="border-left:3px solid var(--accent);padding-left:14px;">
+<h4 style="color:var(--ink);font-size:14px;margin-bottom:4px;">B. Exclude Billed &gt; Input <span class="tag-badge" style="font-size:10px;">Feeder exclusion</span></h4>
+<p>Drops feeders whose progressive sold energy exceeds input energy (negative line loss). Off by default.</p>
 </div>
-
-<div style="border-left: 3px solid var(--accent); padding-left: 14px;">
-<h4 style="color: var(--ink); font-size: 14px; margin-bottom: 4px; display: flex; align-items: center; gap: 8px;">
-<span>C. Include PTW Connections</span>
-<span class="tag-badge" style="font-size: 10px;">Policy &amp; Revenue Credit Filter</span>
-</h4>
-<p><strong>Implemented Rule:</strong> Governs Private Tube Well (agricultural LMV-5) tariff connections under the state policy principle <em>PTW Assessment = PTW Realization</em>. Assessment amount, total feeders (26,615), Input Energy, Sold Energy, and Line Loss remain strictly <strong>INVARIANT</strong> for the selected period.</p>
-<p><strong>Selecting the Checkbox:</strong> Credits PTW assessment amount directly into revenue realization, increasing Collection Efficiency and reducing computed AT&amp;C Loss.</p>
-<p><strong>Deselecting the Checkbox (Default):</strong> Evaluates realization strictly on direct cash collected without agricultural subsidy credit.</p>
+<div style="border-left:3px solid var(--accent);padding-left:14px;">
+<h4 style="color:var(--ink);font-size:14px;margin-bottom:4px;">C. Include PTW Connections <span class="tag-badge" style="font-size:10px;">Realisation</span></h4>
+<p>Ticked: PTW realisation = PTW CA_ex_Subs (deemed). Unticked (default): PTW realisation = actual PTW paid amount. Energy, assessment and line loss do not change.</p>
 </div>
-
-<div style="border-left: 3px solid var(--accent); padding-left: 14px;">
-<h4 style="color: var(--ink); font-size: 14px; margin-bottom: 4px; display: flex; align-items: center; gap: 8px;">
-<span>D. Include Govt Connections</span>
-<span class="tag-badge" style="font-size: 10px;">Policy &amp; Revenue Credit Filter</span>
-</h4>
-<p><strong>Implemented Rule:</strong> Governs government consumer categories (Public Water Works LMV-3, Institutions/Govt Offices LMV-4A, and Street Lights LMV-7) where assessment has deemed revenue backing.</p>
-<p><strong>Selecting the Checkbox (Default):</strong> Treats government connections under deemed revenue credit (Assessment = Realization), recognizing statutory book transfers.</p>
-<p><strong>Deselecting the Checkbox:</strong> Uses actual cash paid by government consumers (<code>Govt paid</code>) instead of deemed <code>Govt CA_ex_Subs</code>.</p>
+<div style="border-left:3px solid var(--accent);padding-left:14px;">
+<h4 style="color:var(--ink);font-size:14px;margin-bottom:4px;">D. Include Govt Connections <span class="tag-badge" style="font-size:10px;">Realisation</span></h4>
+<p>Ticked (default): Govt realisation = Govt CA_ex_Subs (deemed). Unticked: Govt realisation = actual Govt paid amount.</p>
 </div>
-
-<div style="border-left: 3px solid var(--accent); padding-left: 14px;">
-<h4 style="color: var(--ink); font-size: 14px; margin-bottom: 4px; display: flex; align-items: center; gap: 8px;">
-<span>F. Include Subsidy</span>
-<span class="tag-badge" style="font-size: 10px;">Policy &amp; Revenue Filter</span>
-</h4>
-<p><strong>Implemented Rule:</strong> Incorporates State Government Subsidies (Tariff Subsidy, Powerloom Subsidy, and PTW Subsidy, excluding Cross Subsidy) into total energy revenue billing and realization under 100% statutory government deemed backing.</p>
-<p><strong>Selecting the Checkbox:</strong> Incorporates consumer-master state subsidies (<code>PTW_SUBS + PTW tariff subsidy + Others tariff/powerloom subsidy</code>) into <strong>both Amount Assessed and Amount Realised</strong>, reflecting statutory state government subsidy commitments and deemed recovery, boosting Collection Efficiency and reducing computed AT&amp;C Loss.</p>
-<p><strong>Deselecting the Checkbox (Default):</strong> Calculates assessment and realization based purely on consumer tariff billing/collections and selected deemed credits without state subsidy grants.</p>
+<div style="border-left:3px solid var(--accent);padding-left:14px;">
+<h4 style="color:var(--ink);font-size:14px;margin-bottom:4px;">E. Include Subsidy <span class="tag-badge" style="font-size:10px;">Assessment &amp; realisation</span></h4>
+<p>Adds PTW_SUBS + PTW tariff subsidy + Others tariff subsidy + powerloom subsidy to both assessment and realisation. Cross subsidy is not added.</p>
 </div>
-
+<p style="color:var(--ink-2)">CEIL bills, non-operative accounts and absurd assessments are already excluded by the consumer-master logic, so there is no separate CDF / absurd checkbox.</p>
 </div>
 </div>
 </div>
@@ -684,38 +655,36 @@
 <button class="modal-close" id="modalCloseBtn">×</button>
 </div>
 <div class="modal-body">
-<h4>1. Authoritative Data Source</h4>
-<p>Master Reference: <code>11KV total feeders prog audit 2026-27 upto Oct-26 F.xlsx</code> (Sheet: <code>AUDIT DATA</code>), derived from the consumer master via <code>feeder_summary</code> SQL (April–October 2026). Covering 26,615 feeders (consumer-master audit logic) across all 5 DISCOMs (PVVNL, DVVNL, MVVNL, PUVVNL, KESCO) for FY 2026-27.</p>
-<h4>2. Progressive Calculation Scope</h4>
-<p>The reporting period is <strong>April 2026 to October 2026</strong> (7 months progressive). All progressive values are calculated from the sum of monthly numerators and denominators (never from averaging monthly percentages):</p>
+<h4>1. Data source (Version 2, Apr–Oct 2026)</h4>
 <ul>
-<li><code>Progressive Input Energy (MU) = Sum(Apr..Oct IE) / 1000</code></li>
-<li><code>Progressive Sold Energy (MU) = Sum(Apr..Oct SE) / 1000</code></li>
-<li><code>Billing Efficiency (BE %) = (Progressive Sold Energy / Progressive Input Energy) × 100</code></li>
-<li><code>Collection Efficiency (CE %) = (Progressive Realization / Progressive Assessment) × 100</code></li>
-<li><code>Line Loss (%) = 100 - BE (%)</code></li>
-<li><code>AT&amp;C Loss (%) = 100 - (BE × CE / 100)</code></li>
-<li><code>Average Billing Rate (ABR ₹/kWh) = (Progressive Assessment × 100) / Progressive Sold Energy</code></li>
-<li><code>Throughput Rate (₹/kWh) = (Progressive Realization × 100) / Progressive Input Energy</code></li>
+<li><b>Version 2</b> — billing is rebuilt directly from the raw consumer master files (one file per division per month, Apr–Oct 2026) with the verified rules below across all 5 DISCOMs (PVVNL, DVVNL, MVVNL, PUVVNL, KESCO). Feeder universe (26,615 outgoing feeders), names, zones, area, nature and the <i>Feeder Added in month</i> tag match V1.</li>
+<li>Input energy (I.E.) is taken unchanged from V1 (MDM <i>Total Energy Consumption</i> of the month; blank = 0).</li>
+<li>Consumers are mapped to feeders on Division + Substation + Feeder (KESCO: Division + Feeder), ignoring case, extra spaces and repeated underscores. Consumers whose FEEDER field holds only the feeder code are added to the feeder with that code. Consumers filed under division code <code>DIV190263</code> (not in the division master) are mapped on Substation + Feeder.</li>
 </ul>
-<h4>3. PTW Rule &amp; Assessment Invariance</h4>
-<p>A connection is treated as PTW when its <strong>Supply Type starts with "5"</strong> (LMV-5 Agriculture / Private Tube Well).</p>
+<h4>2. Consumer-master logic (per consumer, per month)</h4>
 <ul>
-<li><strong>Assessment Amount is CONSTANT</strong>: The total assessed revenue, total feeders (26,615), input energy, and sold energy remain completely unchanged whether PTW connections are included or excluded.</li>
-<li><strong>Realization &amp; Throughput Rate</strong>: Under the rule <strong>PTW Assessment = PTW Realization</strong>, only revenue realization and throughput rate change:
-          <ul>
-<li><strong>PTW Excluded (Default)</strong>: PTW Realisation uses actual <code>PTW paid</code> (₹ 15.07 Cr in Apr–Oct; Default Realisation: ₹ 33,959.11 Cr; CE: 85.85%; AT&amp;C Loss: 39.30%).</li>
-<li><strong>PTW Included</strong>: PTW Realisation is credited at <code>PTW CA_ex_Subs</code> (₹ 906.05 Cr in Apr–Oct; Realisation: ₹ 34,850.10 Cr; CE: 88.10%; AT&amp;C Loss: 37.71%).</li>
+<li><b>Sold energy</b> = <code>TOTAL_SOLD_ENERGY_CURR</code> (<code>CONSUMPTION_CURR_MNTH_NORM</code>): 0 when the account is not operative (<code>OPR_FLG ≠ 'Y'</code>) or not billed in the month (<code>LAST_BILL_DATE</code> before the bill month); normative units for supply types 30–32 (load kW × 12 × days) and 50 (load in kW × 140 units; HP × 0.746, kVA × 0.9); 0 for CEIL bills and when consumption exceeds 1,500 units per kW per month.</li>
+<li><b>Assessment</b> = <code>CA_EX_SUBS</code> of valid assessments only: operative, billed in the month, not CEIL, <code>CA_EX_SUBS ≥ 0</code> and below ₹10,000 per kW per month (this removes absurd bills).</li>
+<li><b>Load</b> = <code>LOAD_in_KW</code>: HP / BHP × 0.75, kVA × 0.9, kW as is.</li>
+<li><b>Categories</b>: PTW = supply type <code>5x</code>; Govt = <code>GOVT_FLG = 'Govt'</code> in the final <code>supply_type_details.csv</code> (updated 28-Nov-2026: <code>10G</code> is Govt; <code>82</code>, <code>H14</code>, <code>H15A</code>, <code>H31</code> and <code>H32</code> are Others); Others = everything else.</li>
+<li><b>Paid</b> = <code>TOTAL_PAY_AMT</code> when <code>PAY_DATE</code> falls in the bill month (handles MVVNL Oct-26 carryover payments); subsidies = <code>PTW_SUBS</code>, tariff subsidy and powerloom subsidy (cross subsidy is excluded).</li>
 </ul>
-</li>
-</ul>
-<h4>4. Loss Slabs &amp; Abnormal Classifications</h4>
+<h4>3. Progressive calculation (Apr–Oct 2026)</h4>
 <ul>
-<li><strong>10 Standard Slabs</strong>: <code>0% to 5%</code>, <code>5% to 10%</code>, <code>10% to 20%</code>, <code>20% to 30%</code>, <code>30% to 50%</code>, <code>50% to 70%</code>, <code>Above 70%</code>, <code>Abnormal</code>, <code>IE 0</code>, <code>No Cons</code>.</li>
-<li><strong>Abnormal Data</strong>: Records with loss &lt; 0% or &gt; 100% are flagged as Abnormal and preserved transparently.</li>
+<li><code>Realisation = PTW paid + Govt CA_ex_Subs (deemed) + Others paid</code> (default: IE 90,295.69 MU, SE 65,703.44 MU, Assessment ₹40,613.37 Cr, Realisation ₹34,813.96 Cr, BE 72.76%, CE 85.72%, Line Loss 27.24%, AT&amp;C Loss 37.63%).</li>
+<li><b>Include PTW</b>: PTW realisation = PTW CA_ex_Subs instead of PTW paid (Realisation ₹35,766.85 Cr, CE 88.07%, AT&amp;C Loss 35.92%).</li>
+<li><b>Include Govt</b> (default on): Govt realisation = Govt CA_ex_Subs (deemed). Unticked: Govt paid.</li>
+<li><b>Include Subsidy</b>: adds <code>PTW_SUBS + PTW tariff + Others tariff + powerloom subsidy</code> to both assessment and realisation.</li>
+<li><code>Billing Efficiency = Sold / Input × 100</code>; <code>Line Loss = 100 − BE</code>; <code>Collection Efficiency = Realisation / Assessment × 100</code> (100% when assessment is 0); <code>AT&amp;C Loss = 100 − BE × CE / 100</code>.</li>
 </ul>
+<h4>4. Feeder classification (sequential)</h4>
+<ol>
+<li>Progressive I.E. = 0 → <b>I.E. is 0 or not filled</b></li>
+<li>else billable consumers of the period's last month = 0 → <b>No Consumers Tagged</b></li>
+<li>else loss slab: <code>0–5%</code>, <code>5–10%</code>, <code>10–20%</code>, <code>20–30%</code>, <code>30–50%</code>, <code>50–70%</code>, <code>Above 70%</code>, <code>Abnormal</code> (&lt; 0% or &gt; 100%).</li>
+</ol>
 </div>
 </div>
 </div>
-<script src="https://cdn.jsdelivr.net/npm/chart.js"></script><script src="data/feeders.js?v=20261127_125700"></script><script src="data/xlsx.full.min.js"></script><script src="dashboard_app.js?v=20261127_125700"></script></body>
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script><script src="data/feeders.js?v=20261201_112000"></script><script src="data/xlsx.full.min.js"></script><script src="dashboard_app.js?v=20261201_112000"></script></body>
 </html>
